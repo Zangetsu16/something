@@ -1,0 +1,16 @@
+load("stringproc")$
+msg: "LINEAR ALGEBRA IS FUN";
+codes: map(lambda([c],
+              if cint(c) = 32 then 0 else cint(c) - 64),
+          charlist(msg));
+n: length(codes)/3;
+M: genmatrix(lambda([i,j], codes[3*(j-1)+i]), 3, n);
+E: matrix([1,2,3], [0,1,4], [5,6,0]);
+determinant(E);
+C: E . M;
+cipher: flatten(args(transpose(C)));
+Einv: invert(E);
+D: Einv . C;
+decoded: simplode(map(lambda([k],
+                if k = 0 then " " else ascii(k + 64)),
+            flatten(args(transpose(D)))));

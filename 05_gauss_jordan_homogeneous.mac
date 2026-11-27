@@ -1,0 +1,21 @@
+gauss_jordan(M) := block([A: echelon(M), n, m, p, f],
+    n: length(A),
+    m: length(transpose(A)),
+    for i: n step -1 thru 1 do (
+        p: 0,
+        for j: 1 thru m do
+            if A[i,j] # 0 then (p: j, return()),
+        if p > 0 then
+            for k: 1 thru i-1 do (
+                f: A[k,p],
+                for j: 1 thru m do A[k,j]: A[k,j] - f*A[i,j]
+            )
+    ),
+    A
+)$
+A1: matrix([1,2,-1], [2,3,1], [3,5,0]);
+gauss_jordan(A1);
+linsolve([x+2*y-z=0, 2*x+3*y+z=0, 3*x+5*y=0], [x,y,z]);
+A2: matrix([1,1,1], [1,-1,1], [2,1,-1]);
+gauss_jordan(A2);
+linsolve([x+y+z=0, x-y+z=0, 2*x+y-z=0], [x,y,z]);

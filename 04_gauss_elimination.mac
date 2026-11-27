@@ -1,0 +1,14 @@
+load("linearalgebra")$
+A: matrix([1,1,1], [2,-1,1], [1,3,-1]);
+b: [6, 3, 4];
+Ab: addcol(A, b);
+E: echelon(Ab);
+x3: E[3,4];
+x2: E[2,4] - E[2,3]*x3;
+x1: E[1,4] - E[1,2]*x2 - E[1,3]*x3;
+[x1, x2, x3];
+linsolve([x+y+z=6, 2*x-y+z=3, x+3*y-z=4], [x,y,z]);
+H: matrix([1,1,-1], [1,2,0], [2,3,-1]);
+EH: echelon(H);
+rank(H);
+linsolve([x+y-z=0, x+2*y=0, 2*x+3*y-z=0], [x,y,z]);

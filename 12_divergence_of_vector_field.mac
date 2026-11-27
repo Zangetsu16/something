@@ -1,0 +1,4 @@
+div_F(F, v) := sum(diff(F[i], v[i]), i, 1, length(v))$
+F: [x^2*y, y^2*z, z^2*x];
+d: div_F(F, [x, y, z]);
+ev(d, x=1, y=2, z=3);

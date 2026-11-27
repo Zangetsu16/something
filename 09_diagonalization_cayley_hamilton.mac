@@ -1,0 +1,9 @@
+A: matrix([1,1,0], [0,2,0], [-2,2,3]);
+p: expand(determinant(A - x*ident(3)));
+solve(p = 0, x);
+eigenvalues(A);
+eigenvectors(A);
+P: transpose(matrix([1,0,1], [1,1,0], [0,0,1]));
+determinant(P);
+invert(P) . A . P;
+-A^^3 + 6*A^^2 - 11*A + 6*ident(3);
